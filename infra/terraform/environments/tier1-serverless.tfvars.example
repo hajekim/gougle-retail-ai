@@ -1,0 +1,8 @@
+# Tier 1: Serverless B2C + RecSys ($0 Idle Cloud Run + Firestore + Pub/Sub)
+project_id             = "your-gcp-project-id"
+region                 = "asia-northeast3"
+environment            = "dev"
+enable_b2e_finance     = false
+enable_b2e_ops_spanner = false
+enable_b2c_shop        = true
+enable_recsys          = true

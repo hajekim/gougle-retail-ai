@@ -1,0 +1,10 @@
+# Tier 3: Full Enterprise 3-Plane Platform (B2E Finance + B2E Ops Spanner + B2C + RecSys)
+project_id               = "your-gcp-project-id"
+region                   = "asia-northeast3"
+environment              = "prod"
+enable_b2e_finance       = true
+enable_b2e_ops_spanner   = true
+spanner_processing_units = 100
+enable_b2c_shop          = true
+enable_recsys            = true
+onprem_erp_base_url      = "https://erp.internal.example.com"

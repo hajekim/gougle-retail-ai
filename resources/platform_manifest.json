@@ -1,0 +1,178 @@
+{
+  "platform_name": "Gougle Retail AI Platform",
+  "repo_name": "gougle-retail-ai",
+  "version": "1.0.0",
+  "planes": [
+    {
+      "id": "b2e",
+      "name": "GougleStore (B2E Enterprise Data & Operations Agent)",
+      "repo": "https://github.com/hajekim/gougle-store",
+      "local_dir": "gougle-store",
+      "pinned_commit": "28504c9",
+      "python_version": "3.13",
+      "default_port": 8080,
+      "stack": [
+        "BigQuery + dbt-core 1.12.8 (dbt-duckdb / dbt-bigquery)",
+        "Cloud Storage OKF v0.3",
+        "LangChain 1.7.1 + LangGraph 1.3.5",
+        "A2A v0.3.0 + v1.0 (a2a-sdk 1.4.1)",
+        "Cloud Spanner Enterprise Property Graph + CQRS HITL",
+        "Vertex AI Agent Engine + Gemini Enterprise"
+      ],
+      "verified_benchmarks": {
+        "local_unit_tests": 62,
+        "finance_v3_dev_pass_rate": "100% (5/5)",
+        "finance_v3_bytes_reduction": "-83%",
+        "ops_exp3b_unauthorized_write_rate": "0.0%",
+        "exp4_okf_whole_doc_pass_rate": "100.0% (0.0% contamination)"
+      }
+    },
+    {
+      "id": "b2c",
+      "name": "GougleShop (B2C Customer Shopping Agent)",
+      "repo": "https://github.com/hajekim/gougle-shop",
+      "local_dir": "gougle-shop",
+      "pinned_commit": "7ad2c40",
+      "python_version": "3.13",
+      "default_port": 8081,
+      "stack": [
+        "B2E->B2C 17-field Allowlist Projection Gate",
+        "Cloud Firestore Native (4x 768d Composite Vector Indexes)",
+        "Korean Hybrid RRF Search (BM25-lite + Vector k=60)",
+        "Zero-Trust Korean Commerce Engine + 2-Step HMAC PG State Machine",
+        "LangGraph 2-Tier Tool-Triggered Escalation (3.5-flash-lite -> 3.8-flash)",
+        "Real-Time SSE GenUI + FirestoreCheckpointSaver + React/Vite"
+      ],
+      "verified_benchmarks": {
+        "local_unit_tests": 21,
+        "local_b2c_eval_checks": 10,
+        "live_cloudrun_smoke_checks": "18/18 PASS",
+        "exp5_v2_dev_pass_rate": "100.0% (12/12)",
+        "exp5_v2_cost_per_1k_turns_usd": "5.12 (Dev) / 6.70 (Holdout)",
+        "exp5_v2_cost_reduction_vs_control": "-55.2% (Holdout)",
+        "idle_cloud_cost": "$0/month (min-instances=0)"
+      }
+    },
+    {
+      "id": "recsys",
+      "name": "GougleStyle (Fashion AI Multi-Stage Recommendation Engine)",
+      "repo": "https://github.com/hajekim/gougle-style",
+      "local_dir": "gougle-style",
+      "pinned_commit": "35f76cb",
+      "python_version": "3.12",
+      "default_port": 8082,
+      "stack": [
+        "4-Window Leak-Free Fashion Pipeline (12,000 SKUs, 98,376 Users, 459,908 Interactions)",
+        "OpenCLIP ViT-B-32 (0.65:0.35 Late Fusion) / Vertex AI gemini-embedding-2",
+        "Stage 1: 4-Channel Retrieval (Pop + ALS + Visual + Two-Tower) + Hard Stockout Filter",
+        "Stage 2: Contextual LightGBM + Isotonic Calibration",
+        "Stage 3: LinUCB / Thompson Sampling Bandit + Multi-Objective Slate Optimizer",
+        "Stage 4: Async / Triggered Gemini LLM (0ms feed TTFB impact)"
+      ],
+      "verified_benchmarks": {
+        "local_unit_tests": 4,
+        "stage1_fusion_recall_at_50": "7.69% (+56.3% vs ALS)",
+        "stage1_fusion_p95_ms": 2.20,
+        "stage1_cold_recall_at_50": "2.70% (vs 0.00% Pop/ALS)",
+        "stage2_ndcg_at_10": "0.3270 (+0.2804 vs Stage 1 fusion 0.0466)",
+        "stage2_test_ece": "0.00877 (1.71x drop vs uncalibrated 0.01499)",
+        "stage3_season_fit_gain": "+0.276",
+        "serverless_hybrid_serving_p95_ms": "35-65 ms",
+        "monthly_tco_1m_req_per_month_usd": "92 (Serverless Hybrid, $0 idle) vs 1,150 (Pure-LLM 3.5-flash-lite)"
+      }
+    }
+  ],
+  "trust_boundaries": [
+    {
+      "id": "TB-1",
+      "name": "B2E Analytical vs Operational LoB Separation",
+      "source_plane": "b2e",
+      "target_plane": "b2e",
+      "mechanism": "Dedicated LoB Service Accounts (guoglestore-finance-sa vs guoglestore-ops-sa vs guoglestore-ops-exec-sa), dataset-scoped BigQuery IAM, Spanner column-level FGAC, and RS256/IAP Maker-Checker SoD"
+    },
+    {
+      "id": "TB-2",
+      "name": "B2E Ledger to B2C Public Catalog Projection Gate",
+      "source_plane": "b2e",
+      "target_plane": "b2c",
+      "mechanism": "Explicit 17-field PUBLIC_PRODUCT_ALLOWLIST + fail-fast ProjectionLeakError stripping cost_krw, supplier_id, wholesale_margin_pct, internal_settlement_note, warehouse_bin_code, vendor_rebate_rate"
+    },
+    {
+      "id": "TB-3",
+      "name": "RecSys Margin-Aware Optimization vs Public API Response",
+      "source_plane": "recsys",
+      "target_plane": "b2c",
+      "mechanism": "Stage 3 Slate Optimizer consumes margin_rate server-side inside private VPC/IAM boundary, returning only ranked item_id, calibrated_ctr, season_fit, and explanation tags with zero raw cost/margin fields"
+    },
+    {
+      "id": "TB-4",
+      "name": "B2C Customer Edge & Payment Isolation",
+      "source_plane": "b2c",
+      "target_plane": "b2c",
+      "mechanism": "Server-side customer_id injection, customer-scoped idempotency_key (BOLA-proof), HMAC-SHA256 PG webhook verification, <untrusted_customer_review> UGC tag isolation, and Customer-in-the-Loop REST-only checkout"
+    }
+  ],
+  "iam_service_accounts": [
+    {
+      "id": "guoglestore-finance-sa",
+      "plane": "b2e",
+      "role_scope": "Dataset-scoped BigQuery Data Viewer + Job User (500MB cap) + Finance OKF GCS Bucket Object Viewer"
+    },
+    {
+      "id": "guoglestore-ops-sa",
+      "plane": "b2e",
+      "role_scope": "Spanner FGAC guoglestore_ops_proposer (Graph read + ActionProposals column-limited INSERT) + Ops OKF GCS Viewer"
+    },
+    {
+      "id": "guoglestore-ops-exec-sa",
+      "plane": "b2e",
+      "role_scope": "Non-LLM executor only: Spanner FGAC guoglestore_ops_executor (lease/status UPDATE) + Private ERP Webhook via Direct VPC Egress"
+    },
+    {
+      "id": "gougleshop-b2c-sa",
+      "plane": "b2c",
+      "role_scope": "Firestore Native (gougle-shop DB only) + Vertex AI User + Secret Manager Accessor (zero BigQuery/Spanner access)"
+    },
+    {
+      "id": "gouglestyle-recsys-sa",
+      "plane": "recsys",
+      "role_scope": "Feature/Vector Store Read + Memorystore Redis Bandit State + Pub/Sub Event Publisher + Vertex AI User (zero B2E ERP write)"
+    }
+  ],
+  "gcp_services": [
+    {"id": "bigquery", "name": "BigQuery", "planes": ["b2e", "recsys"], "role": "B2E raw/mart/AGENTS schema (dbt) + RecSys 4-window training warehouse & OPE logs"},
+    {"id": "gcs", "name": "Cloud Storage", "planes": ["b2e", "b2c", "recsys"], "role": "OKF v0.3 bundles (internal/customer separated), garment images, OpenCLIP & LightGBM artifacts"},
+    {"id": "firestore", "name": "Cloud Firestore", "planes": ["b2c"], "role": "B2C projected public catalog, 4x 768d composite vector search, transactional stock/orders, LangGraph checkpoints"},
+    {"id": "spanner", "name": "Cloud Spanner Enterprise", "planes": ["b2e"], "role": "Supply-chain Property Graph (ISO GQL Blast Radius) + CQRS ActionProposals with FGAC"},
+    {"id": "vector_search", "name": "Vertex AI Vector Search", "planes": ["recsys"], "role": "Production Filtered-ANN scale-out for 100K-1M+ SKU multimodal & Two-Tower retrieval"},
+    {"id": "memorystore", "name": "Memorystore for Redis", "planes": ["recsys", "b2c"], "role": "Distributed LinUCB sufficient statistics (Delta A, Delta b), in-session clicks, and rate-limit counters"},
+    {"id": "pubsub", "name": "Pub/Sub", "planes": ["b2e", "b2c", "recsys"], "role": "Cross-plane CDC event bus (stockout/recall sync <5s, impressions/clicks -> BigQuery & Bandit)"},
+    {"id": "vertex_ai", "name": "Vertex AI (Gemini & Embeddings)", "planes": ["b2e", "b2c", "recsys"], "role": "Tiered Gemini models (3.5-flash-lite, 3.8-flash, 4-hydrogen, 4-neon) + gemini-embedding-001 / gemini-embedding-2"},
+    {"id": "cloud_run", "name": "Cloud Run", "planes": ["b2e", "b2c", "recsys"], "role": "Serverless runtime for B2E A2A/Executor, B2C Shopping Agent SSE, and RecSys FastAPI"},
+    {"id": "agent_engine", "name": "Vertex AI Agent Engine", "planes": ["b2e"], "role": "Managed A2aAgent runtime for B2E Finance and Ops LoB agents"},
+    {"id": "gemini_enterprise", "name": "Gemini Enterprise", "planes": ["b2e"], "role": "Unified enterprise chat front door & A2A registry for internal employees"},
+    {"id": "secret_manager", "name": "Secret Manager", "planes": ["b2e", "b2c", "recsys"], "role": "Isolated runtime secrets (SESSION_SECRET, PG_WEBHOOK_SECRET, RS256/JWKS keys)"},
+    {"id": "iam", "name": "Cloud IAM & Cloud Armor", "planes": ["b2e", "b2c", "recsys"], "role": "Least-privilege 5-SA isolation, Cloud IAP / Identity Platform, and B2C edge WAF"}
+  ],
+  "blog_series": [
+    {"series": "guoglestore", "plane": "b2e", "part": 1, "title": "[구오글스토어 B2E 1/7] 정형 데이터와 Agents Schema 설계", "url": "https://haje.dev/guoglestore/01-bigquery/", "date": "2026-12-22"},
+    {"series": "guoglestore", "plane": "b2e", "part": 2, "title": "[구오글스토어 B2E 2/7] 비정형 지식과 OKF v0.3 거버넌스", "url": "https://haje.dev/guoglestore/02-okf/", "date": "2026-12-22"},
+    {"series": "guoglestore", "plane": "b2e", "part": 3, "title": "[구오글스토어 B2E 3/7] LangGraph 기반 분석 에이전트 구현", "url": "https://haje.dev/guoglestore/03-agent/", "date": "2026-12-22"},
+    {"series": "guoglestore", "plane": "b2e", "part": 4, "title": "[구오글스토어 B2E 4/7] Holdout 격리 평가와 프롬프트 힐클라이밍", "url": "https://haje.dev/guoglestore/04-eval/", "date": "2026-12-22"},
+    {"series": "guoglestore", "plane": "b2e", "part": 5, "title": "[구오글스토어 B2E 5/7] Cloud Run 배포와 Gemini Enterprise A2A 연동", "url": "https://haje.dev/guoglestore/05-a2a/", "date": "2026-12-22"},
+    {"series": "guoglestore", "plane": "b2e", "part": 6, "title": "[구오글스토어 B2E 6/7] Spanner Graph 추적과 CQRS HITL 실행", "url": "https://haje.dev/guoglestore/06-graph/", "date": "2026-12-22"},
+    {"series": "guoglestore", "plane": "b2e", "part": 7, "title": "[구오글스토어 B2E 7/7] 엔터프라이즈 AI 에이전트 참조 아키텍처", "url": "https://haje.dev/guoglestore/07-arch/", "date": "2026-12-22"},
+    {"series": "guogleshop", "plane": "b2c", "part": 1, "title": "[구오글샵 B2C 1/6] B2E에서 B2C로, 신뢰 경계 분리", "url": "https://haje.dev/guogleshop/01-projection/", "date": "2026-12-23"},
+    {"series": "guogleshop", "plane": "b2c", "part": 2, "title": "[구오글샵 B2C 2/6] 한국어 하이브리드 RRF 검색과 비교 UX", "url": "https://haje.dev/guogleshop/02-search/", "date": "2026-12-23"},
+    {"series": "guogleshop", "plane": "b2c", "part": 3, "title": "[구오글샵 B2C 3/6] Zero-Trust 정산과 PG 비동기 상태 머신", "url": "https://haje.dev/guogleshop/03-transactions/", "date": "2026-12-23"},
+    {"series": "guogleshop", "plane": "b2c", "part": 4, "title": "[구오글샵 B2C 4/6] 실시간 SSE 스트리밍과 멀티턴 체크포인터", "url": "https://haje.dev/guogleshop/04-streaming/", "date": "2026-12-23"},
+    {"series": "guogleshop", "plane": "b2c", "part": 5, "title": "[구오글샵 B2C 5/6] 4중 보안 검증, 힐클라이밍과 유닛 이코노믹스", "url": "https://haje.dev/guogleshop/05-redteam-perf/", "date": "2026-12-23"},
+    {"series": "guogleshop", "plane": "b2c", "part": 6, "title": "[구오글샵 B2C 6/6] 서버리스 배포와 B2E+B2C 통합 참조 아키텍처", "url": "https://haje.dev/guogleshop/06-architecture/", "date": "2026-12-23"},
+    {"series": "gouglestyle", "plane": "recsys", "part": 1, "title": "[구오글스타일 RecSys 1/6] 패션 추천 데이터셋과 멀티모달 임베딩", "url": "https://haje.dev/gouglestyle/01-data-multimodal/", "date": "2026-12-29"},
+    {"series": "gouglestyle", "plane": "recsys", "part": 2, "title": "[구오글스타일 RecSys 2/6] 4-Channel 후보 추출과 Cold-Start 복원", "url": "https://haje.dev/gouglestyle/02-retrieval/", "date": "2026-12-30"},
+    {"series": "gouglestyle", "plane": "recsys", "part": 3, "title": "[구오글스타일 RecSys 3/6] 컨텍스트 랭킹(LightGBM)과 확률 보정", "url": "https://haje.dev/gouglestyle/03-ranking/", "date": "2026-12-31"},
+    {"series": "gouglestyle", "plane": "recsys", "part": 4, "title": "[구오글스타일 RecSys 4/6] 추천에서 LLM의 역할과 지연, 비용 한계", "url": "https://haje.dev/gouglestyle/04-llm-role/", "date": "2027-01-01"},
+    {"series": "gouglestyle", "plane": "recsys", "part": 5, "title": "[구오글스타일 RecSys 5/6] Decision Model 최적화, OPE와 A/B 가드레일", "url": "https://haje.dev/gouglestyle/05-decision-model/", "date": "2027-01-02"},
+    {"series": "gouglestyle", "plane": "recsys", "part": 6, "title": "[구오글스타일 RecSys 6/6] 실시간 서빙 계약, 참조 아키텍처와 TCO", "url": "https://haje.dev/gouglestyle/06-architecture/", "date": "2027-01-03"}
+  ]
+}
