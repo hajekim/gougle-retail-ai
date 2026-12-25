@@ -34,6 +34,18 @@ Instead of copy-pasting source trees across repositories, this hub owns the **sh
 
 ---
 
+## Live Google Cloud 3-Plane Verification Captures
+
+All 3 planes (`guoglestore-finance-a2a` / `guoglestore-ops-a2a` + Cloud Spanner Enterprise `100 PU`, `gougle-shop` + Seoul Firestore Native, and `gougle-style` + Seoul Memorystore Redis `7.2` via Direct VPC Egress) were deployed simultaneously and verified end-to-end under `--no-allow-unauthenticated` IAM protection:
+
+- Cloud Run 3-Plane Services: [`docs/assets/03-live-cloudrun-3planes.png`](docs/assets/03-live-cloudrun-3planes.png)
+- Cloud Spanner Enterprise Property Graph: [`docs/assets/04-live-spanner-enterprise.png`](docs/assets/04-live-spanner-enterprise.png)
+- Seoul Memorystore Redis (`7.2`): [`docs/assets/05-live-memorystore-redis.png`](docs/assets/05-live-memorystore-redis.png)
+- Live `gougle-style` `POST /api/recommend` (240-SKU Cloud Run serving fixture, `6.19 ms` warm, `tb3_margin_stripped: true`): [`docs/assets/06-live-gouglestyle-api.png`](docs/assets/06-live-gouglestyle-api.png)
+- Live `gougle-shop` B2C Shopping Agent UI: [`docs/assets/07-live-gougleshop-ui.png`](docs/assets/07-live-gougleshop-ui.png)
+
+---
+
 ## Architecture & Resource Index
 
 - **Single Source of Truth**: [`resources/platform_manifest.json`](resources/platform_manifest.json) (3 planes, 4 trust boundaries, 5 IAM SAs, 13 GCP services, 19 blog posts)
