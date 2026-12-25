@@ -95,7 +95,7 @@
       "name": "B2E Ledger to B2C Public Catalog Projection Gate",
       "source_plane": "b2e",
       "target_plane": "b2c",
-      "mechanism": "Explicit 17-field PUBLIC_PRODUCT_ALLOWLIST + fail-fast ProjectionLeakError stripping cost_krw, supplier_id, wholesale_margin_pct, internal_settlement_note, warehouse_bin_code, vendor_rebate_rate"
+      "mechanism": "Explicit 17-field PUBLIC_PRODUCT_ALLOWLIST + fail-fast TrustBoundaryViolationError (ProjectionLeakError in gougle-shop) stripping cost_krw, supplier_id, wholesale_margin_pct, internal_settlement_note, warehouse_bin_code, vendor_rebate_rate"
     },
     {
       "id": "TB-3",

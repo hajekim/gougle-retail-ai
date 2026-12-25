@@ -145,11 +145,22 @@ class RecallSyncEvent:
     event_type: str
     is_recalled: bool
     in_stock: bool
+    event_version: int
+    occurred_at_ms: int
     recall_notice_ref: str | None = None
+
+    @property
+    def ordering_key(self) -> str:
+        """Pub/Sub ordering key guaranteeing per-SKU monotonic delivery."""
+        return self.sku_id
 
     def __post_init__(self) -> None:
         if self.event_type not in {"RECALL_ACTIVATED", "STOCKOUT_UPDATED", "RESTOCKED"}:
             raise TrustBoundaryViolationError(f"Unsupported event_type: {self.event_type}")
+        if self.event_version < 1:
+            raise TrustBoundaryViolationError(f"event_version must be >= 1, got {self.event_version}")
+        if self.occurred_at_ms < 0:
+            raise TrustBoundaryViolationError(f"occurred_at_ms must be >= 0, got {self.occurred_at_ms}")
         if self.is_recalled and not self.recall_notice_ref:
             raise TrustBoundaryViolationError("Recalled SKU event must include recall_notice_ref")
         if self.is_recalled and self.in_stock:

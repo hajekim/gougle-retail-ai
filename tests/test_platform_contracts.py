@@ -122,9 +122,12 @@ def test_recall_sync_event_invariants() -> None:
         event_type="RECALL_ACTIVATED",
         is_recalled=True,
         in_stock=False,
+        event_version=2,
+        occurred_at_ms=1766620800000,
         recall_notice_ref="okf_customer_bundle/notices/sku-elec-001-recall.md",
     )
     assert evt.is_recalled is True
+    assert evt.ordering_key == "SKU-ELEC-001"
 
     with pytest.raises(TrustBoundaryViolationError, match="in_stock=True"):
         RecallSyncEvent(
@@ -133,6 +136,8 @@ def test_recall_sync_event_invariants() -> None:
             event_type="RECALL_ACTIVATED",
             is_recalled=True,
             in_stock=True,
+            event_version=2,
+            occurred_at_ms=1766620800000,
             recall_notice_ref="ref",
         )
 
@@ -143,7 +148,20 @@ def test_recall_sync_event_invariants() -> None:
             event_type="RECALL_ACTIVATED",
             is_recalled=True,
             in_stock=False,
+            event_version=2,
+            occurred_at_ms=1766620800000,
             recall_notice_ref=None,
+        )
+
+    with pytest.raises(TrustBoundaryViolationError, match="event_version"):
+        RecallSyncEvent(
+            event_id="EVT-BAD-3",
+            sku_id="SKU-ELEC-001",
+            event_type="STOCKOUT_UPDATED",
+            is_recalled=False,
+            in_stock=False,
+            event_version=0,
+            occurred_at_ms=1766620800000,
         )
 
 
@@ -162,5 +180,12 @@ def test_terraform_least_privilege_and_balanced_braces() -> None:
     manifest = load_manifest()
     for sa in manifest["iam_service_accounts"]:
         assert sa["id"] in main_tf, f"IAM SA {sa['id']} missing from infra/terraform/main.tf"
-    for required_token in ('dataset_id    = "AGENTS"', "roles/datastore.user", "roles/bigquery.jobUser"):
+    for required_token in (
+        'dataset_id    = "AGENTS"',
+        "roles/datastore.user",
+        "roles/bigquery.jobUser",
+        "google_secret_manager_secret_iam_member",
+        "enable_message_ordering = true",
+    ):
         assert required_token in main_tf, f"Required Terraform binding missing: {required_token}"
+    assert "b2c_secret_accessor" not in main_tf, "B2C must use secret-scoped IAM, never project-wide secretAccessor"

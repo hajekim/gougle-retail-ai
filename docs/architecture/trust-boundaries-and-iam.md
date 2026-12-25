@@ -17,7 +17,7 @@ Defined declaratively in [`infra/terraform/main.tf`](../../infra/terraform/main.
 
 | Service Account | Plane | Permitted Resources | Explicitly Denied |
 | :--- | :--- | :--- | :--- |
-| `guoglestore-finance-sa` | B2E Finance | BigQuery `guoglestore_mart`/`agents` Data Viewer + Job User (500MB cap), B2E OKF GCS Viewer | Spanner, Firestore, ERP webhooks, write queries |
+| `guoglestore-finance-sa` | B2E Finance | BigQuery `guoglestore_mart`/`AGENTS` Data Viewer + Job User (500MB cap), B2E OKF GCS Viewer | Spanner, Firestore, ERP webhooks, write queries |
 | `guoglestore-ops-sa` | B2E Ops | Spanner FGAC `guoglestore_ops_proposer` (Graph read + column-limited `ActionProposals` INSERT), B2E OKF GCS Viewer | Spanner status/lease `UPDATE`, ERP webhooks, BigQuery |
 | `guoglestore-ops-exec-sa` | B2E Ops Executor (Non-LLM) | Spanner FGAC `guoglestore_ops_executor` (lease/status `UPDATE`), Direct VPC Egress to `https://` ERP | Vertex AI LLM invocation, Firestore, BigQuery |
 | `gougleshop-b2c-sa` | B2C Shop | Cloud Firestore (`gougle-shop` DB only), B2C Customer OKF GCS Viewer, Vertex AI User, Secret Manager (`SESSION_SECRET`, `PG_WEBHOOK_SECRET`), IAM invoker to RecSys API | BigQuery, Spanner, B2E OKF bucket, ERP webhooks |

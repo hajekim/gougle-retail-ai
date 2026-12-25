@@ -112,6 +112,8 @@ def verify_runtime_contracts() -> list[str]:
             event_type="RECALL_ACTIVATED",
             is_recalled=True,
             in_stock=True,
+            event_version=1,
+            occurred_at_ms=1766620800000,
             recall_notice_ref="OKF-RECALL-001",
         )
         errors.append("RecallSyncEvent failed to block recalled SKU with in_stock=True")

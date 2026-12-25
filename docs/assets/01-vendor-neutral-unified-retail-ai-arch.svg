@@ -53,9 +53,9 @@
 <text x="82" y="530.2" font-size="13.5" font-weight="700" fill="#B06000" data-owner="card_4">Projection Gate &amp; CDC Event Bus</text>
 <text x="56" y="556" font-size="11.5" font-weight="600" fill="#202124" data-owner="card_4">TB-2 Allowlist + &lt;5s Stockout/Recall Sync</text>
 <text x="56" y="574" font-size="11" font-weight="400" fill="#202124" data-owner="card_4">• 17-field public allowlist (fail-fast gate)</text>
-<text x="56" y="593" font-size="11" font-weight="400" fill="#202124" data-owner="card_4">• Strips cost_krw, supplier_id, margin_pct</text>
-<text x="56" y="612" font-size="11" font-weight="400" fill="#202124" data-owner="card_4">• CDC stockout &amp; recall -&gt; B2C + RecSys</text>
-<text x="56" y="631" font-size="11" font-weight="400" fill="#202124" data-owner="card_4">• Clicks, orders, propensities -&gt; DW &amp; Bandit</text>
+<text x="56" y="593" font-size="11" font-weight="400" fill="#202124" data-owner="card_4">• Strips cost_krw, supplier_id, wholesale_margin</text>
+<text x="56" y="612" font-size="11" font-weight="400" fill="#202124" data-owner="card_4">• CDC stockout/recall → B2C &amp; RecSys</text>
+<text x="56" y="631" font-size="11" font-weight="400" fill="#202124" data-owner="card_4">• Clicks, orders, propensities → DW &amp; Bandit</text>
 <rect x="56" y="722" width="306" height="26" rx="6" fill="#FEF7E0" stroke="#F9AB00" stroke-width="1" data-box="pill" data-box-id="card_4_footer"/>
 <text x="209" y="739" font-size="10.5" font-weight="600" fill="#B06000" text-anchor="middle" data-owner="card_4_footer">TB-2 Hard Trust Boundary</text>
 <rect x="426" y="78" width="868" height="704" rx="12" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.6" filter="url(#shadow-sm)" data-box="zone" data-box-id="zone_5"/>
@@ -97,7 +97,7 @@
 <use href="#icon-mat-terminal-202124" x="886" y="349" width="18" height="18"/>
 <text x="912" y="362.2" font-size="13.5" font-weight="700" fill="#202124" data-owner="card_9">Plane 2B: B2C 2-Tier Shopping Agent</text>
 <text x="886" y="388" font-size="11.5" font-weight="600" fill="#3C4043" data-owner="card_9">gougle-shop | Tool-Triggered Escalation</text>
-<text x="886" y="406" font-size="11" font-weight="400" fill="#3C4043" data-owner="card_9">• Fast Lite -&gt; Complex Flash escalation (-55.2% cost)</text>
+<text x="886" y="406" font-size="11" font-weight="400" fill="#3C4043" data-owner="card_9">• Fast Lite → Complex Flash escalation (-55.2%)</text>
 <text x="886" y="425" font-size="11" font-weight="400" fill="#3C4043" data-owner="card_9">• Real-time SSE GenUI + persistent checkpointer</text>
 <text x="886" y="444" font-size="11" font-weight="400" fill="#3C4043" data-owner="card_9">• UGC &lt;untrusted_customer_review&gt; isolation</text>
 <rect x="886" y="500" width="372" height="26" rx="6" fill="#E6F4EA" stroke="#34A853" stroke-width="1" data-box="pill" data-box-id="card_9_footer"/>
@@ -111,7 +111,7 @@
 <text x="462" y="647" font-size="11" font-weight="400" fill="#3C4043" data-owner="card_10">• OpenCLIP / Multimodal cold-start recovery</text>
 <text x="462" y="666" font-size="11" font-weight="400" fill="#3C4043" data-owner="card_10">• Causal LightGBM + Isotonic (Test ECE 0.0088)</text>
 <rect x="462" y="722" width="372" height="26" rx="6" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1" data-box="pill" data-box-id="card_10_footer"/>
-<text x="648" y="739" font-size="10.5" font-weight="600" fill="#1967D2" text-anchor="middle" data-owner="card_10_footer">S1 p95 2.2 ms | Serving 35-65 ms</text>
+<text x="648" y="739" font-size="10.5" font-weight="600" fill="#1967D2" text-anchor="middle" data-owner="card_10_footer">S1 p95 2.20 ms | Serving 35-65 ms</text>
 <rect x="872" y="566" width="400" height="192" rx="10" fill="#F3FBF5" stroke="#34A853" stroke-width="1.5" filter="url(#shadow-sm)" data-box="card" data-box-id="card_11"/>
 <path d="M 872 576 Q 872 566 882 566 L 1262 566 Q 1272 566 1272 576 L 1272 594 L 872 594 Z" fill="#CEEAD6"/>
 <use href="#icon-mat-policy-137333" x="886" y="571" width="18" height="18"/>
@@ -153,7 +153,7 @@
 <text x="1360" y="610" font-size="11.5" font-weight="600" fill="#3C4043" data-owner="card_15">Payments, Clicks &amp; OPE Evaluation</text>
 <text x="1360" y="628" font-size="11" font-weight="400" fill="#3C4043" data-owner="card_15">• Async PG webhook (HMAC-SHA256)</text>
 <text x="1360" y="647" font-size="11" font-weight="400" fill="#3C4043" data-owner="card_15">• Feed impressions &amp; Bandit rewards</text>
-<text x="1360" y="666" font-size="11" font-weight="400" fill="#3C4043" data-owner="card_15">• Recall notices -&gt; instant SKU block</text>
+<text x="1360" y="666" font-size="11" font-weight="400" fill="#3C4043" data-owner="card_15">• Recall notices → instant SKU block</text>
 <rect x="1360" y="722" width="262" height="26" rx="6" fill="#FEF7E0" stroke="#F9AB00" stroke-width="1" data-box="pill" data-box-id="card_15_footer"/>
 <text x="1491" y="739" font-size="10.5" font-weight="600" fill="#B06000" text-anchor="middle" data-owner="card_15_footer">Closed-Loop Governance</text>
 <rect x="20" y="800" width="1640" height="38" rx="8" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1.2" data-box="legend" data-box-id="legend_27"/>
@@ -192,12 +192,12 @@
 <polygon points="872,440 862.5,444.5 862.5,435.5" fill="#1E8E3E"/>
 <line x1="848" y1="662" x2="865" y2="662" fill="none" stroke="#1E8E3E" stroke-width="2" data-role="arrow" data-arrow-id="arrow_22"/>
 <polygon points="872,662 862.5,666.5 862.5,657.5" fill="#1E8E3E"/>
-<line x1="1072" y1="536" x2="1072" y2="559" fill="none" stroke="#1A73E8" stroke-width="2" data-role="arrow" data-arrow-id="arrow_23"/>
-<polygon points="1072,566 1067.5,556.5 1076.5,556.5" fill="#1A73E8"/>
-<rect x="1079.5" y="540" width="101" height="22" rx="5" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1" data-box="arrow-label" data-box-id="arrow_23_label"/>
-<text x="1130" y="554.8" font-size="10.5" font-weight="600" fill="#3C4043" text-anchor="middle" data-owner="arrow_23_label">/api/recommend</text>
-<line x1="1272" y1="221" x2="1339" y2="221" fill="none" stroke="#1A73E8" stroke-width="2" data-role="arrow" data-arrow-id="arrow_24"/>
-<polygon points="1346,221 1336.5,225.5 1336.5,216.5" fill="#1A73E8"/>
+<line x1="648" y1="536" x2="648" y2="559" fill="none" stroke="#1A73E8" stroke-width="2" data-role="arrow" data-arrow-id="arrow_23"/>
+<polygon points="648,566 643.5,556.5 652.5,556.5" fill="#1A73E8"/>
+<rect x="655.5" y="540" width="101" height="22" rx="5" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1" data-box="arrow-label" data-box-id="arrow_23_label"/>
+<text x="706" y="554.8" font-size="10.5" font-weight="600" fill="#3C4043" text-anchor="middle" data-owner="arrow_23_label">/api/recommend</text>
+<line x1="1346" y1="221" x2="1279" y2="221" fill="none" stroke="#1A73E8" stroke-width="2" data-role="arrow" data-arrow-id="arrow_24"/>
+<polygon points="1272,221 1281.5,216.5 1281.5,225.5" fill="#1A73E8"/>
 <rect x="1287" y="196" width="44" height="22" rx="5" fill="#FFFFFF" stroke="#DADCE0" stroke-width="1" data-box="arrow-label" data-box-id="arrow_24_label"/>
 <text x="1309" y="210.8" font-size="10.5" font-weight="600" fill="#3C4043" text-anchor="middle" data-owner="arrow_24_label">A2A</text>
 <line x1="1272" y1="440" x2="1339" y2="440" fill="none" stroke="#1E8E3E" stroke-width="2" data-role="arrow" data-arrow-id="arrow_25"/>
