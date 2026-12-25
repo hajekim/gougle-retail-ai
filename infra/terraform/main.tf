@@ -240,8 +240,15 @@ resource "google_project_iam_member" "b2c_firestore_user" {
   member  = "serviceAccount:${google_service_account.b2c_shop[0].email}"
   condition {
     title      = "gougle_shop_database_only"
-    expression = "resource.name.startsWith('projects/${var.project_id}/databases/gougle-shop')"
+    expression = "resource.name == 'projects/${var.project_id}/databases/gougle-shop' || resource.name.startsWith('projects/${var.project_id}/databases/gougle-shop/')"
   }
+}
+
+resource "google_pubsub_topic_iam_member" "b2c_telemetry_publisher" {
+  count  = var.enable_b2c_shop ? 1 : 0
+  topic  = google_pubsub_topic.recsys_telemetry.name
+  role   = "roles/pubsub.publisher"
+  member = "serviceAccount:${google_service_account.b2c_shop[0].email}"
 }
 
 resource "google_project_iam_member" "b2c_vertex_user" {
